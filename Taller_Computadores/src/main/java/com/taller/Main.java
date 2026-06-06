@@ -4,8 +4,20 @@ import com.taller.modelo.EquipoReparacion;
 import com.taller.servicio.SistemaTaller;
 import java.util.Scanner;
 
+/**
+ * Clase principal del Taller de Computadores.
+ * Proporciona un menu interactivo por consola para gestionar
+ * los equipos de computo ingresados al taller.
+ * Todas las operaciones tienen manejo de errores con try-catch.
+ */
 public class Main {
 
+    /**
+     * Punto de entrada del programa. Muestra el menu principal
+     * en un bucle hasta que el usuario selecciona la opcion de salir.
+     *
+     * @param args argumentos de linea de comandos (no utilizados)
+     */
     public static void main(String[] args) {
         SistemaTaller taller = new SistemaTaller();
         Scanner scanner = new Scanner(System.in);
@@ -82,6 +94,12 @@ public class Main {
         scanner.close();
     }
 
+    /**
+     * Solicita los datos del equipo al usuario y lo registra en el sistema.
+     *
+     * @param scanner Scanner para leer la entrada del usuario
+     * @param taller  instancia del sistema del taller
+     */
     private static void registrarEquipo(Scanner scanner, SistemaTaller taller) {
         System.out.println("\n--- REGISTRAR EQUIPO ---");
         System.out.print("Codigo de servicio: ");
@@ -101,12 +119,23 @@ public class Main {
         System.out.println("Equipo registrado exitosamente.");
     }
 
+    /**
+     * Procesa el siguiente equipo en la cola de pendientes.
+     *
+     * @param taller instancia del sistema del taller
+     */
     private static void procesarSiguiente(SistemaTaller taller) {
         EquipoReparacion procesado = taller.procesarSiguiente();
         System.out.println("\nEquipo procesado:");
         System.out.println(procesado.toString());
     }
 
+    /**
+     * Busca un equipo por su codigo de servicio y lo muestra.
+     *
+     * @param scanner Scanner para leer el codigo ingresado
+     * @param taller  instancia del sistema del taller
+     */
     private static void buscarPorCodigo(Scanner scanner, SistemaTaller taller) {
         System.out.println("\n--- BUSCAR EQUIPO ---");
         System.out.print("Ingrese el codigo de servicio: ");
@@ -115,6 +144,12 @@ public class Main {
         System.out.println(equipo.toString());
     }
 
+    /**
+     * Cancela un equipo pendiente identificado por su codigo.
+     *
+     * @param scanner Scanner para leer el codigo ingresado
+     * @param taller  instancia del sistema del taller
+     */
     private static void cancelarEquipo(Scanner scanner, SistemaTaller taller) {
         System.out.println("\n--- CANCELAR EQUIPO PENDIENTE ---");
         System.out.print("Ingrese el codigo de servicio del equipo a cancelar: ");
@@ -123,6 +158,12 @@ public class Main {
         System.out.println("Equipo cancelado exitosamente.");
     }
 
+    /**
+     * Deshace el ultimo procesamiento realizado.
+     * El equipo regresa a la cola de pendientes.
+     *
+     * @param taller instancia del sistema del taller
+     */
     private static void deshacerProcesamiento(SistemaTaller taller) {
         taller.deshacerUltimoProcesamiento();
         System.out.println("Ultimo procesamiento deshecho. El equipo regreso a la cola de pendientes.");
